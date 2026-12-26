@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "demo-port-1",
+    "title": "Judul Game Uji Coba",
+    "platform": "Android",
+    "version": "1.0.0",
+    "size": "240 MB",
+    "summary": "Catatan singkat kompatibilitas & cara pasang.",
+    "downloadUrl": "https://contoh-shortlink.test/demo-port-1"
+  }
+]
