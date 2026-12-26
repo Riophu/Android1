@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Game</title>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#06080d; color:#f1f5f9; padding:16px; }
+    .box { max-width:720px; margin:0 auto; background:#121826; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:18px; }
+    .meta { color:#94a3b8; font-size:.9rem; margin:8px 0 14px; }
+    .btn { display:inline-block; padding:12px 18px; border-radius:10px; background:#00d2ff; color:#05080f; font-weight:700; text-decoration:none; }
+    .back { display:inline-block; margin-bottom:12px; color:#00d2ff; text-decoration:none; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <a class="back" href="index.html">← Kembali ke Katalog</a>
+    <h1 id="title">Memuat...</h1>
+    <div class="meta" id="meta"></div>
+    <p id="summary"></p>
+    <p style="margin-top:18px;"><a class="btn" id="dlBtn" href="#" rel="nofollow noopener" target="_blank">Lanjut ke Unduhan</a></p>
+  </div>
+  <script>
+    const slug = new URLSearchParams(location.search).get('slug');
+    fetch('data/games.json').then(r => r.json()).then(list => {
+      const g = list.find(x => x.slug === slug) || list[0];
+      if (!g) return;
+      document.title = g.title;
+      document.getElementById('title').textContent = g.title;
+      document.getElementById('meta').textContent = `${g.platform} • v${g.version} • ${g.size}`;
+      document.getElementById('summary').textContent = g.summary;
+      document.getElementById('dlBtn').href = g.downloadUrl;
+    });
+  </script>
+</body>
+</html>
