@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Game — Riophu</title>
+  <style>
+    :root {
+      --bg:#06080d; --card:#121826; --accent:#00d2ff; --text:#f1f5f9; --muted:#94a3b8;
+      --border:rgba(255,255,255,.08);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding:16px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    h1 { font-size:1.25rem; }
+    h1 span { color:var(--accent); }
+    input { width:100%; max-width:320px; padding:10px 14px; border-radius:99px; border:1px solid var(--border); background:#0d121d; color:var(--text); outline:none; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    @media(min-width:640px){ .grid{ grid-template-columns:repeat(3,1fr); gap:16px; } }
+    .card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .badge { display:inline-block; font-size:.72rem; font-weight:700; color:var(--accent); background:rgba(0,210,255,.12); padding:3px 8px; border-radius:6px; margin-bottom:8px; }
+    .title { font-size:1rem; font-weight:700; margin-bottom:6px; }
+    .meta { font-size:.8rem; color:var(--muted); margin-bottom:8px; }
+    .summary { font-size:.84rem; color:#cbd5e1; line-height:1.4; }
+    .empty { color:var(--muted); padding:20px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>RIOPHU <span>PORTS</span></h1>
+      <input id="q" type="search" placeholder="Cari judul atau platform...">
+    </header>
+    <main class="grid" id="list"></main>
+  </div>
+
+  <script>
+    let games = [];
+    const list = document.getElementById('list');
+    const q = document.getElementById('q');
+
+    function render() {
+      const s = q.value.trim().toLowerCase();
+      const items = games.filter(g =>
+        !s || g.title.toLowerCase().includes(s) || (g.platform || '').toLowerCase().includes(s)
+      );
+      list.innerHTML = items.length ? items.map(g => `
+        <a class="card" href="game.html?slug=${encodeURIComponent(g.slug)}">
+          <div class="badge">${g.platform || 'Port'} • v${g.version || '1.0'}</div>
+          <div class="title">${g.title}</div>
+          <div class="meta">${g.size || ''}</div>
+          <p class="summary">${g.summary || ''}</p>
+        </a>
+      `).join('') : '<p class="empty">Belum ada game yang cocok.</p>';
+    }
+
+    q.addEventListener('input', render);
+    fetch('data/games.json')
+      .then(r => r.json())
+      .then(d => { games = d; render(); })
+      .catch(() => { list.innerHTML = '<p class="empty">Gagal memuat data/games.json.</p>'; });
+  </script>
+</body>
+</html>
